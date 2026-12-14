@@ -17,9 +17,9 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_PATH
-        value: /var/data/app.db
-      # 무료 플랜은 디스크를 붙일 수 없어 /var/data가 재배포 때 비워진다(가입·글 데이터 초기화).
-      # 글이 유지되게 하려면 Starter 플랜으로 올린 뒤 아래 disk 설정의 주석을 풀어라.
+        value: app.db
+      # 무료 플랜은 디스크를 붙일 수 없어 앱 폴더(app.db)를 쓰며 재배포 때 초기화된다.
+      # 글이 유지되게 하려면 Starter 플랜으로 올린 뒤 아래 disk 설정의 주석을 풀고 DATABASE_PATH를 /var/data/app.db로 바꾼다.
       # disks:
       #   - name: data
       #     mountPath: /var/data
