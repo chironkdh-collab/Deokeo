@@ -2,7 +2,7 @@
 # 사용법: Render 대시보드 → New → Blueprint → 저장소 선택 → Apply.
 services:
   - type: web
-    name: community-board
+    name: deokeo
     runtime: python
     plan: free
     region: singapore

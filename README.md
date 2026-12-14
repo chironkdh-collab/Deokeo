@@ -65,7 +65,7 @@ python -m unittest discover -s tests -v
 1. 이 폴더를 GitHub 저장소에 올립니다.
 2. Render 대시보드 → **New → Blueprint** → 저장소 선택 → **Apply**.
 3. `render.yaml`이 서비스를 만들고 `SECRET_KEY`도 자동 생성합니다.
-4. 배포가 끝나면 `https://community-board-xxxx.onrender.com` 주소가 생깁니다.
+4. 배포가 끝나면 `https://deokeo-xxxx.onrender.com` 주소가 생깁니다.
 
 ### 방법 B — 수동으로 Web Service 만들기
 
