@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="crumbs" aria-label="위치">
+  <a href="{{ url_for('index') }}">홈</a>
+  <span aria-hidden="true">/</span>
+  <span>{{ board.name }}</span>
+</nav>
+
+<div class="page-head">
+  <div class="page-head-top">
+    <h1 class="page-title">{{ board.name }}</h1>
+    <a class="btn" href="{{ url_for('post_new', board_id=board_id) }}">글쓰기</a>
+  </div>
+  <p class="page-desc">{{ board.desc }}</p>
+</div>
+
+{% if posts %}
+  <div class="post-table" role="table" aria-label="{{ board.name }} 글 목록">
+    <div class="post-row post-row-head" role="row">
+      <span class="col-no" role="columnheader">번호</span>
+      <span class="col-title" role="columnheader">제목</span>
+      <span class="col-author" role="columnheader">작성자</span>
+      <span class="col-date" role="columnheader">날짜</span>
+    </div>
+    {% for post in posts %}
+      <a class="post-row" role="row"
+         href="{{ url_for('post_detail', board_id=board_id, post_id=post['id']) }}">
+        <span class="col-no" role="cell">{{ total - (page - 1) * per_page - loop.index0 }}</span>
+        <span class="col-title" role="cell">
+          {{ post['title'] }}
+          {% if post['updated_at'] and post['updated_at'] != post['created_at'] %}
+            <span class="edited-mark">수정됨</span>
+          {% endif %}
+        </span>
+        <span class="col-author" role="cell">{{ post['nickname'] }}</span>
+        <span class="col-date" role="cell">{{ post['created_at'] | relative }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  {% if total_pages > 1 %}
+    <nav class="pager" aria-label="페이지">
+      {% if page > 1 %}
+        <a class="pager-link" href="{{ url_for('board_list', board_id=board_id, page=page-1) }}">이전</a>
+      {% else %}
+        <span class="pager-link is-disabled">이전</span>
+      {% endif %}
+      <span class="pager-now">{{ page }} / {{ total_pages }}</span>
+      {% if page < total_pages %}
+        <a class="pager-link" href="{{ url_for('board_list', board_id=board_id, page=page+1) }}">다음</a>
+      {% else %}
+        <span class="pager-link is-disabled">다음</span>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="empty">
+    <p class="empty-title">아직 등록된 글이 없습니다.</p>
+    <p class="empty-text">{{ board.name }}의 첫 글을 남겨 보세요.</p>
+    <a class="btn" href="{{ url_for('post_new', board_id=board_id) }}">첫 글 쓰기</a>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <h1 class="hero-title">이야기를 나누는 곳</h1>
+  <p class="hero-text">
+    공지와 질문, 자유로운 이야기를 게시판별로 모아 둡니다.
+    글을 쓰려면 회원가입 후 로그인해 주세요.
+  </p>
+</section>
+
+<section class="board-grid" aria-label="게시판 목록">
+  {% for key, item in boards.items() %}
+    <a class="board-card" href="{{ url_for('board_list', board_id=key) }}">
+      <span class="board-card-top">
+        <span class="board-card-name">{{ item.name }}</span>
+        <span class="board-card-count">
+          {% set count = counts.get(key, 0) %}
+          {% if count %}글 {{ count }}개{% else %}새 게시판{% endif %}
+        </span>
+      </span>
+      <span class="board-card-desc">{{ item.desc }}</span>
+    </a>
+  {% endfor %}
+</section>
+
+<section class="recent">
+  <div class="section-head">
+    <h2 class="section-title">최근 글</h2>
+  </div>
+  {% if recent %}
+    <ul class="recent-list">
+      {% for post in recent %}
+        <li class="recent-item">
+          <a class="recent-link" href="{{ url_for('post_detail', board_id=post['board_id'], post_id=post['id']) }}">
+            <span class="tag">{{ boards[post['board_id']].nav }}</span>
+            <span class="recent-title">{{ post['title'] }}</span>
+            <span class="recent-meta">{{ post['nickname'] }} · {{ post['created_at'] | relative }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty">
+      <p class="empty-title">아직 올라온 글이 없습니다.</p>
+      <p class="empty-text">첫 글의 주인이 되어 보세요.</p>
+      <a class="btn" href="{{ url_for('board_list', board_id='free') }}">자유 게시판 열기</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

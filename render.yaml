@@ -1,0 +1,26 @@
+# Render Blueprint — 이 파일이 있으면 Render가 저장소를 읽고 서비스를 자동으로 만든다.
+# 사용법: Render 대시보드 → New → Blueprint → 저장소 선택 → Apply.
+services:
+  - type: web
+    name: community-board
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60 --access-logfile - --error-logfile -
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/app.db
+      # 무료 플랜은 디스크를 붙일 수 없어 /var/data가 재배포 때 비워진다(가입·글 데이터 초기화).
+      # 글이 유지되게 하려면 Starter 플랜으로 올린 뒤 아래 disk 설정의 주석을 풀어라.
+      # disks:
+      #   - name: data
+      #     mountPath: /var/data
+      #     sizeGB: 1

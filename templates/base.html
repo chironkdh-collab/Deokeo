@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ site_name }} — 공지, 질문, 자유 게시판">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ url_for('index') }}">{{ site_name }}</a>
+
+      <nav class="nav" aria-label="게시판">
+        {% for key, item in boards.items() %}
+          <a href="{{ url_for('board_list', board_id=key) }}"
+             class="nav-link{% if active_board == key %} is-active{% endif %}">{{ item.nav }}</a>
+        {% endfor %}
+      </nav>
+
+      <div class="account">
+        {% if g.user %}
+          <span class="account-name" title="{{ g.user['username'] }}">{{ g.user['nickname'] }}</span>
+          <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <button type="submit" class="link-button">로그아웃</button>
+          </form>
+        {% else %}
+          <a class="link-quiet" href="{{ url_for('login') }}">로그인</a>
+          <a class="btn btn-small" href="{{ url_for('signup') }}">회원가입</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <p class="flash flash-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>{{ site_name }}</p>
+      <p class="footer-note">공지 · 질문 · 자유</p>
+    </div>
+  </footer>
+</body>
+</html>

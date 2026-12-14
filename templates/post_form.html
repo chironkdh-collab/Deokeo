@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="crumbs" aria-label="위치">
+  <a href="{{ url_for('index') }}">홈</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ url_for('board_list', board_id=board_id) }}">{{ board.name }}</a>
+  <span aria-hidden="true">/</span>
+  <span>{% if mode == 'edit' %}수정{% else %}글쓰기{% endif %}</span>
+</nav>
+
+<div class="form-page">
+  <h1 class="page-title">{% if mode == 'edit' %}글 수정{% else %}{{ board.name }}에 글쓰기{% endif %}</h1>
+
+  <form method="post" class="form" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <div class="field">
+      <label class="label" for="title">제목</label>
+      <input class="input" id="title" name="title" type="text" maxlength="100"
+             value="{{ form['title'] }}" placeholder="제목을 입력하세요" required autofocus>
+    </div>
+
+    <div class="field">
+      <label class="label" for="content">내용</label>
+      <textarea class="input textarea" id="content" name="content" rows="12"
+                maxlength="10000" placeholder="내용을 입력하세요" required>{{ form['content'] }}</textarea>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn btn-quiet"
+         href="{% if mode == 'edit' %}{{ url_for('post_detail', board_id=board_id, post_id=post['id']) }}{% else %}{{ url_for('board_list', board_id=board_id) }}{% endif %}">취소</a>
+      <button class="btn" type="submit">{% if mode == 'edit' %}수정 완료{% else %}등록{% endif %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

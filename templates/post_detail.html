@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="crumbs" aria-label="위치">
+  <a href="{{ url_for('index') }}">홈</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ url_for('board_list', board_id=board_id) }}">{{ board.name }}</a>
+</nav>
+
+<article class="post">
+  <header class="post-head">
+    <h1 class="post-title">{{ post['title'] }}</h1>
+    <div class="post-meta">
+      <span>{{ post['nickname'] }}</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <time datetime="{{ post['created_at'] }}">{{ post['created_at'] | datetime }}</time>
+      {% if post['updated_at'] and post['updated_at'] != post['created_at'] %}
+        <span class="dot" aria-hidden="true">·</span>
+        <span>수정 {{ post['updated_at'] | datetime }}</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="post-body">{{ post['content'] }}</div>
+
+  <footer class="post-foot">
+    <a class="link-quiet" href="{{ url_for('board_list', board_id=board_id) }}">목록으로</a>
+
+    {% if g.user and g.user['id'] == post['user_id'] %}
+      <div class="post-actions">
+        <a class="btn btn-quiet" href="{{ url_for('post_edit', board_id=board_id, post_id=post['id']) }}">수정</a>
+        <form method="post" action="{{ url_for('post_delete', board_id=board_id, post_id=post['id']) }}"
+              class="inline-form" onsubmit="return confirm('이 글을 삭제할까요? 삭제한 글은 되돌릴 수 없습니다.');">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-danger-quiet">삭제</button>
+        </form>
+      </div>
+    {% endif %}
+  </footer>
+</article>
+{% endblock %}

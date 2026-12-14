@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="empty error-page">
+  <p class="error-code">{{ code }}</p>
+  <p class="empty-title">{{ message }}</p>
+  <p class="empty-text">주소를 다시 확인하시거나 아래에서 이어가 주세요.</p>
+  <div class="error-actions">
+    <a class="btn btn-quiet" href="{{ url_for('index') }}">홈으로</a>
+    <a class="btn" href="{{ url_for('board_list', board_id='free') }}">자유 게시판</a>
+  </div>
+</div>
+{% endblock %}
